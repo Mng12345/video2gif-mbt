@@ -1,0 +1,62 @@
+// Generated file, DON'T EDIT IT
+package "Mng12345/video2gif"
+
+// Values
+pub async fn convert_async(String, String, options? : VideoToGifOptions) -> VideoToGifResult
+
+pub async fn convert_with_options_async(String, String, VideoToGifOptions) -> VideoToGifResult
+
+// Errors
+pub suberror VideoToGifError {
+  InvalidArgument(String)
+  MissingInput(String)
+  InvalidOption(String)
+  FfmpegStartFailed(String)
+  FfmpegFailed(Int32, String)
+  OutputMissing(String)
+}
+
+// Types and methods
+pub(all) enum GifDither {
+  NoDither
+  Bayer
+  FloydSteinberg
+  Sierra2_4a
+}
+
+pub struct VideoToGifConverter {
+  options : VideoToGifOptions
+}
+pub async fn VideoToGifConverter::convert_async(Self, String, String, options? : VideoToGifOptions) -> VideoToGifResult
+pub fn VideoToGifConverter::new() -> Self
+pub fn VideoToGifConverter::with_options(VideoToGifOptions) -> Self
+
+pub struct VideoToGifOptions {
+  ffmpeg_path : String
+  frame_rate : Int32
+  width : Int32?
+  palette_colors : Int32
+  dither : GifDither
+  start_time_seconds : Double?
+  duration_seconds : Double?
+  loop_gif : Bool
+}
+pub fn VideoToGifOptions::new() -> Self
+pub fn VideoToGifOptions::with_dither(Self, GifDither) -> Self
+pub fn VideoToGifOptions::with_duration_seconds(Self, Double) -> Self
+pub fn VideoToGifOptions::with_ffmpeg_path(Self, String) -> Self
+pub fn VideoToGifOptions::with_frame_rate(Self, Int32) -> Self
+pub fn VideoToGifOptions::with_loop(Self, Bool) -> Self
+pub fn VideoToGifOptions::with_palette_colors(Self, Int32) -> Self
+pub fn VideoToGifOptions::with_start_time_seconds(Self, Double) -> Self
+pub fn VideoToGifOptions::with_width(Self, Int32) -> Self
+
+pub struct VideoToGifResult {
+  input_path : String
+  output_path : String
+  file_size_bytes : Int64
+}
+
+// Type aliases
+
+// Traits
